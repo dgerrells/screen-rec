@@ -10,8 +10,8 @@ use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::UI::Input::KeyboardAndMouse::*;
 use windows::Win32::UI::WindowsAndMessaging::*;
 
-use crate::record::Target;
-use crate::util::{self, rgb, rh, rw, Monitor};
+use super::record::Target;
+use super::util::{self, rgb, rh, rw, Monitor};
 
 pub struct Surface {
     pub dc: HDC,

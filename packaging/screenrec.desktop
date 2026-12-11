@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=ScreenRec
+Comment=Record an area, window or screen to mp4
+Exec=ScreenRec
+Icon=screenrec
+Terminal=false
+Categories=AudioVideo;Video;Utility;

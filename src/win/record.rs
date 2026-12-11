@@ -24,7 +24,7 @@ use windows::Win32::System::WinRT::Graphics::Capture::IGraphicsCaptureItemIntero
 use windows::Win32::System::WinRT::*;
 use windows::Win32::UI::WindowsAndMessaging::IsWindow;
 
-use crate::util;
+use super::util;
 
 #[derive(Clone, Copy, Debug)]
 pub enum Target {

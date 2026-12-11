@@ -13,7 +13,7 @@ use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::UI::Input::KeyboardAndMouse::*;
 use windows::Win32::UI::WindowsAndMessaging::*;
 
-use crate::util::{self, rgb, rh, rw};
+use super::util::{self, rgb, rh, rw};
 
 pub const HUD_CLASS: PCWSTR = w!("ScreenRecHud");
 const FRAME_CLASS: PCWSTR = w!("ScreenRecFrame");
@@ -276,7 +276,7 @@ pub fn shot(path: &str) {
     unsafe {
         let s = 1.5;
         let (w, h) = ((156.0 * s) as i32, (34.0 * s) as i32);
-        let surf = crate::picker::Surface::new(w, h);
+        let surf = super::picker::Surface::new(w, h);
         let font = CreateFontW(-(14.0 * s) as i32, 0, 0, 0, FW_SEMIBOLD.0 as i32, 0, 0, 0, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY, 0, w!("Segoe UI"));
         let hud = Hud {
             start: Instant::now() - std::time::Duration::from_secs(72),

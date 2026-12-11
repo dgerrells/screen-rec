@@ -1,0 +1,63 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ScreenRec-windows
+          path: target/release/ScreenRec.exe
+
+  macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - run: sh packaging/macos-bundle.sh
+      - name: Smoke test (argument parsing only; recording needs a real Mac with permission)
+        run: |
+          dist/ScreenRec.app/Contents/MacOS/ScreenRec --help || test $? -eq 2
+          file dist/ScreenRec.app/Contents/MacOS/ScreenRec
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ScreenRec-macos
+          path: dist/ScreenRec-macos.zip
+
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build dependencies
+        run: sudo apt-get update && sudo apt-get install -y libpipewire-0.3-dev libclang-dev clang pkg-config nasm
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release
+      - name: Package
+        run: |
+          mkdir -p dist/ScreenRec
+          cp target/release/ScreenRec res/icon-256.png dist/ScreenRec/
+          cp packaging/screenrec.desktop dist/ScreenRec/
+          tar -C dist -czf dist/ScreenRec-linux-x86_64.tar.gz ScreenRec
+      - name: Test dependencies
+        run: sudo apt-get install -y xvfb openbox x11-apps x11-xserver-utils imagemagick ffmpeg fonts-dejavu-core
+      - name: Headless X11 recording test
+        run: bash ci/linux-test.sh target/release/ScreenRec
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: linux-test-output
+          path: ci-out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ScreenRec-linux
+          path: dist/ScreenRec-linux-x86_64.tar.gz
