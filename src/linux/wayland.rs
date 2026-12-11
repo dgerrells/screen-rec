@@ -20,6 +20,7 @@ use super::Rect;
 pub struct Portal {
     pub fd: OwnedFd,
     pub node: u32,
+    #[allow(dead_code)]
     pub size: Option<(i32, i32)>,
     pub position: Option<(i32, i32)>,
     pub monitor: bool,

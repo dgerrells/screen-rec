@@ -39,7 +39,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build dependencies
-        run: sudo apt-get update && sudo apt-get install -y libpipewire-0.3-dev libclang-dev clang pkg-config nasm
+        run: sudo apt-get update && sudo apt-get install -y libpipewire-0.3-dev libclang-dev clang pkg-config nasm libxcb1-dev libxcb-shm0-dev libxcb-xfixes0-dev libxcb-randr0-dev libxkbcommon-dev
       - uses: Swatinem/rust-cache@v2
       - run: cargo build --release
       - name: Package

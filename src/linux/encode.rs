@@ -180,7 +180,7 @@ fn run(rx: std::sync::mpsc::Receiver<Frame>, path: PathBuf, w: u32, h: u32, fps:
     let frame_dur = (TIMESCALE / fps.max(1)) as u64;
     let mut base: Option<Duration> = None;
 
-    let mut write = |mp4: &mut Mp4Writer<BufWriter<File>>, p: Pending, end: u64| -> Result<(), String> {
+    let write = |mp4: &mut Mp4Writer<BufWriter<File>>, p: Pending, end: u64| -> Result<(), String> {
         let dur = end.saturating_sub(p.t).max(1) as u32;
         mp4.write_sample(1, &Mp4Sample { start_time: p.t, duration: dur, rendering_offset: 0, is_sync: p.sync, bytes: p.data.into() })
             .map_err(|e| format!("MP4 write: {e}"))

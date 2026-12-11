@@ -71,6 +71,7 @@ pub fn requested() -> bool {
     STOP.load(Ordering::SeqCst)
 }
 
+#[allow(dead_code)]
 pub fn request() {
     STOP.store(true, Ordering::SeqCst);
 }
