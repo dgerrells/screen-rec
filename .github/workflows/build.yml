@@ -20,7 +20,7 @@ jobs:
           path: target/release/ScreenRec.exe
 
   macos:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: Swatinem/rust-cache@v2
@@ -35,7 +35,7 @@ jobs:
           path: dist/ScreenRec-macos.zip
 
   linux:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Build dependencies

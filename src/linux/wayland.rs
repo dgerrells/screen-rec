@@ -49,17 +49,19 @@ pub fn open_portal() -> Result<Option<Portal>, String> {
             Err(ashpd::Error::Response(ResponseError::Cancelled)) => return Ok(None),
             Err(err) => return Err(e("start", err)),
         };
-        let s = streams.streams().first().ok_or("nothing was shared")?.clone();
+        let s = streams.streams().first().ok_or("nothing was shared")?;
+        let (node, size, position) = (s.pipe_wire_node_id(), s.size(), s.position());
+        let monitor = s.source_type().map(|t| t.contains(SourceType::MONITOR)).unwrap_or(true);
         let fd = proxy
             .open_pipe_wire_remote(&session, OpenPipeWireRemoteOptions::default())
             .await
             .map_err(|err| e("pipewire", err))?;
         Ok(Some(Portal {
             fd,
-            node: s.pipe_wire_node_id(),
-            size: s.size(),
-            position: s.position(),
-            monitor: s.source_type().map(|t| t.contains(SourceType::MONITOR)).unwrap_or(true),
+            node,
+            size,
+            position,
+            monitor,
             _proxy: proxy,
             _session: session,
         }))
