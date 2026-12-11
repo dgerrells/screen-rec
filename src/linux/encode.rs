@@ -153,6 +153,8 @@ fn run(rx: std::sync::mpsc::Receiver<Frame>, path: PathBuf, w: u32, h: u32, fps:
         .complexity(Complexity::Low)
         .intra_frame_period(IntraFramePeriod::from_num_frames(fps * 2))
         .skip_frames(false)
+        .adaptive_quantization(false)
+        .background_detection(false)
         .num_threads(threads);
     let mut enc = Encoder::with_api_config(OpenH264API::from_source(), cfg).map_err(|e| format!("H.264 encoder: {e}"))?;
 

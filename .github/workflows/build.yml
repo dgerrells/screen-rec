@@ -49,7 +49,7 @@ jobs:
           cp packaging/screenrec.desktop dist/ScreenRec/
           tar -C dist -czf dist/ScreenRec-linux-x86_64.tar.gz ScreenRec
       - name: Test dependencies
-        run: sudo apt-get install -y xvfb openbox x11-apps x11-xserver-utils imagemagick ffmpeg fonts-dejavu-core
+        run: sudo apt-get install -y xvfb openbox x11-apps x11-xserver-utils imagemagick ffmpeg fonts-dejavu-core libxkbcommon-x11-0
       - name: Headless X11 recording test
         run: bash ci/linux-test.sh target/release/ScreenRec
       - uses: actions/upload-artifact@v4
